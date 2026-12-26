@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "autobackup",
+  "version": "1.0.0",
+  "name": "Auto World Backup",
+  "environment": "*",
+  "entrypoints": { "main": ["com.example.autobackup.AutoBackupMod"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "26.4.1", "java": ">=25", "fabric-api": "*" }
+}
