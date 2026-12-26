@@ -12,6 +12,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 
 import java.io.IOException;
 import java.nio.file.*;
@@ -109,7 +111,7 @@ public final class AutoBackupMod implements ModInitializer {
             }));
         }
         return Commands.literal("autobackup")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .executes(c -> status(c.getSource()))
                 .then(Commands.literal("on").executes(c -> { config.enabled = true; return saved(c.getSource()); }))
                 .then(Commands.literal("off").executes(c -> { config.enabled = false; return saved(c.getSource()); }))
